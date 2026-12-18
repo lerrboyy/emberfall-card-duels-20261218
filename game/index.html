@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duels — a lane-battler card game</title>
+<link rel="stylesheet" href="./css/table.css">
+<link rel="stylesheet" href="./css/cards.css">
+<link rel="stylesheet" href="./css/overlays.css">
+</head>
+<body>
+<main id="stage" aria-label="Emberfall Duels card game table">
+  <!-- Left rail: duellists, energy, controls, log -->
+  <aside id="rail">
+    <div id="rail-logo">
+      <span class="rail-logo-flame">◆</span>
+      <span>EMBERFALL<br>DUELS</span>
+    </div>
+    <div id="enemy-hero-slot"></div>
+    <div id="versus">— VS —</div>
+    <div id="player-hero-slot"></div>
+    <div id="energy-slot"></div>
+    <button id="end-turn-btn" type="button">END TURN ▸</button>
+    <div id="turn-label">Turn 1 — your move</div>
+    <button id="mute-btn" type="button">🔊 Sound on</button>
+    <div id="log-box" aria-label="Duel log"></div>
+    <div id="keys-hint">Keys: 1–7 play card • Space end turn<br>Enter confirm • Esc cancel • M mute</div>
+  </aside>
+
+  <!-- Main table: opponent hand, intent, both board rows, your hand -->
+  <section id="table">
+    <div id="opponent-hand-slot"></div>
+    <div id="intent-slot"></div>
+    <div id="enemy-board" class="board-row" aria-label="Ashwarden board"></div>
+    <div id="message-bar" role="status" aria-live="polite"></div>
+    <div id="player-board" class="board-row" aria-label="Your board"></div>
+    <div id="combo-slot"></div>
+    <div id="player-hand" aria-label="Your hand"></div>
+  </section>
+
+  <!-- Title screen -->
+  <div id="title-overlay" class="overlay title-overlay">
+    <div class="title-card">
+      <div class="title-kicker">A LANE-BATTLER CARD DUEL</div>
+      <h1 class="game-logo">EMBERFALL<br><span>DUELS</span></h1>
+      <p class="title-tagline">Out-play the Ashwarden. Kindle your factions.<br>Read its intent — then counter it.</p>
+      <div id="title-factions"></div>
+      <div class="title-buttons">
+        <button id="play-btn" type="button">▶ PLAY THE DUEL</button>
+        <button id="howto-btn" type="button">HOW TO PLAY</button>
+      </div>
+      <div id="howto-panel" class="hidden">
+        <p><strong>Goal:</strong> drop the Ashwarden from 30 ♥ to 0 before it does the same to you.</p>
+        <p><strong>Each turn:</strong> energy grows by 1 (max 10), you draw a card, then play creatures &amp; spells by clicking them. Creatures attack from next turn — <em>Rush</em> attacks at once, <em>Guard</em> must be attacked first.</p>
+        <p><strong>Kindling combo:</strong> the 2nd card of the same faction in a turn is KINDLED — creatures get +1/+1, spells draw a card.</p>
+        <p><strong>Intent:</strong> the banner shows the Ashwarden's planned move. Counter it with a Guard, removal, healing — or race it.</p>
+        <p><strong>Keys:</strong> 1–7 play a card, Space ends the turn, Enter confirms, Esc cancels, M mutes.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win / loss screen -->
+  <div id="end-overlay" class="overlay end-overlay hidden">
+    <div class="end-card">
+      <div id="end-sigil">✦</div>
+      <h1 id="end-title">VICTORY!</h1>
+      <p id="end-subtitle"></p>
+      <div id="end-stats"></div>
+      <button id="rematch-btn" type="button">REMATCH ▸</button>
+    </div>
+  </div>
+
+  <div id="fx-layer" aria-hidden="true"></div>
+</main>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

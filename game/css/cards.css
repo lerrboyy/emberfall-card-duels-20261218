@@ -1,0 +1,221 @@
+/* cards.css — every card-shaped thing: the player's fanned hand, board
+   creatures, opponent card-backs, cost gems, and atk/hp badges. Faction
+   colour + sigil shape carry identity; numerals stay huge for thumbnails. */
+
+/* ---------- player's hand ---------- */
+#player-hand {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  min-height: 176px;
+  padding-top: 8px;
+}
+.empty-hand { color: #b7a6d4; font-size: 15px; padding-bottom: 70px; }
+
+.hand-card {
+  position: relative;
+  width: 124px;
+  height: 168px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 7px 6px;
+  border-radius: 13px;
+  border: 3px solid var(--fc);
+  background: linear-gradient(165deg, var(--fd) 0%, var(--fdeep) 62%, #140a24 130%);
+  color: #fff8ea;
+  cursor: pointer;
+  transform: rotate(var(--tilt)) translateY(6px);
+  transform-origin: 50% 120%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s;
+  animation: deal-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  animation-delay: var(--deal-delay);
+  font-family: inherit;
+  text-align: center;
+}
+@keyframes deal-in {
+  from { transform: translateY(-90px) rotateY(88deg) scale(0.8); opacity: 0; }
+  to { transform: rotate(var(--tilt)) translateY(6px); opacity: 1; }
+}
+.hand-card:hover { transform: rotate(0deg) translateY(-22px) scale(1.09); z-index: 8; }
+.hand-card.affordable { box-shadow: 0 8px 20px rgba(0,0,0,.55), 0 0 16px color-mix(in srgb, var(--fc) 75%, transparent); }
+.hand-card.unaffordable { filter: grayscale(0.55) brightness(0.62); cursor: not-allowed; }
+.hand-card.selected {
+  transform: rotate(0deg) translateY(-26px) scale(1.1);
+  box-shadow: 0 0 0 3px #fff, 0 0 26px var(--fc);
+  z-index: 9;
+}
+
+.cost-gem {
+  position: absolute; top: -9px; left: -9px;
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  font-size: 20px; font-weight: 900; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #bdeaff, #1c7ed6 65%, #0b4a86);
+  clip-path: polygon(50% 0, 100% 32%, 82% 100%, 18% 100%, 0 32%);
+  text-shadow: 0 1px 3px rgba(0,0,0,.7);
+  z-index: 3;
+}
+.card-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 13.5px; font-weight: 900; line-height: 1.1;
+  min-height: 30px; padding: 0 15px;
+  display: grid; place-items: center;
+  text-shadow: 0 1px 4px rgba(0,0,0,.8);
+}
+.card-art {
+  position: relative;
+  width: 100%; height: 50px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  border: 1.5px solid color-mix(in srgb, var(--fb) 70%, transparent);
+  background:
+    radial-gradient(circle at 50% 68%, color-mix(in srgb, var(--fc) 55%, transparent), transparent 70%),
+    linear-gradient(180deg, rgba(255,255,255,0.14), rgba(0,0,0,0.35));
+  overflow: hidden;
+}
+.card-art .sigil { filter: drop-shadow(0 0 7px var(--fc)); }
+.art-ring {
+  position: absolute; width: 74px; height: 74px; border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--fb) 55%, transparent);
+  animation: ring-spin 14s linear infinite;
+}
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+.card-faction { font-size: 10.5px; font-weight: 900; letter-spacing: 1.6px; color: var(--fb); margin-top: 4px; text-transform: uppercase; }
+.card-text { font-size: 11px; line-height: 1.28; color: #f2e7cf; flex: 1; padding-top: 2px; }
+.kindle-badge {
+  font-size: 10px; font-weight: 900; letter-spacing: 0.6px;
+  color: #1d0f02; background: linear-gradient(90deg, #ffd97a, var(--fb));
+  padding: 2px 8px; border-radius: 999px; margin-bottom: 3px;
+  animation: target-pulse 0.7s ease-in-out infinite alternate;
+}
+.card-stats { display: flex; justify-content: space-between; width: 100%; align-items: flex-end; }
+.spell-tag {
+  margin: 0 auto; font-size: 12px; font-weight: 900; letter-spacing: 1px;
+  color: var(--fb); border: 1.5px solid var(--fc); border-radius: 999px; padding: 2px 10px;
+  background: rgba(0,0,0,.4);
+}
+.key-hint {
+  position: absolute; bottom: 3px; right: 6px;
+  font-size: 9.5px; color: rgba(255,255,255,.55); font-weight: 800;
+}
+
+/* ---------- atk / hp badges ---------- */
+.badge {
+  display: grid; place-items: center;
+  width: 32px; height: 32px; border-radius: 50%;
+  font-size: 18px; font-weight: 900; color: #fff;
+  border: 2.5px solid rgba(255,255,255,.85);
+  text-shadow: 0 1px 3px rgba(0,0,0,.8);
+  z-index: 3;
+}
+.badge.atk { background: radial-gradient(circle at 35% 30%, #ffb347, #e8590c 70%); }
+.badge.hp { background: radial-gradient(circle at 35% 30%, #ff8fa3, #d61c3c 70%); }
+.badge.big { position: absolute; bottom: -8px; width: 36px; height: 36px; font-size: 20px; }
+.badge.big.atk { left: -8px; }
+.badge.big.hp { right: -8px; }
+
+/* ---------- board creatures ---------- */
+.board-creature {
+  position: relative;
+  width: 106px; height: 116px;
+  flex: none;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 6px 5px;
+  border-radius: 12px;
+  border: 3px solid var(--fc);
+  background: linear-gradient(170deg, var(--fd), var(--fdeep) 75%);
+  color: #fff8ea;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(0,0,0,.55);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  animation: summon-pop 0.38s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  font-family: inherit; text-align: center;
+}
+@keyframes summon-pop {
+  from { transform: translateY(34px) scale(0.6) rotate(-4deg); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.board-creature:hover { transform: translateY(-4px) scale(1.04); z-index: 6; }
+.board-creature.ready { box-shadow: 0 7px 18px rgba(0,0,0,.55), 0 0 18px rgba(81,255,126,.75); }
+.board-creature.sleeping { filter: saturate(0.45) brightness(0.72); }
+.board-creature.selected { box-shadow: 0 0 0 3px #fff, 0 0 26px #51ff7e; transform: translateY(-7px) scale(1.07); z-index: 7; }
+.board-creature.targetable {
+  cursor: crosshair;
+  box-shadow: 0 0 0 3px #ff4757, 0 0 22px rgba(255,71,87,.85);
+  animation: target-pulse 0.7s ease-in-out infinite alternate;
+}
+.creature-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12.5px; font-weight: 900; line-height: 1.1; min-height: 28px;
+  display: grid; place-items: center;
+  text-shadow: 0 1px 4px rgba(0,0,0,.85);
+}
+.creature-art {
+  width: 100%; flex: 1;
+  display: grid; place-items: center;
+  border-radius: 8px;
+  border: 1.5px solid color-mix(in srgb, var(--fb) 65%, transparent);
+  background:
+    radial-gradient(circle at 50% 70%, color-mix(in srgb, var(--fc) 55%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(255,255,255,.13), rgba(0,0,0,.35));
+}
+.creature-art .sigil { filter: drop-shadow(0 0 6px var(--fc)); }
+.keyword-ribbon {
+  position: absolute; top: 34px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+  font-size: 10px; font-weight: 900; letter-spacing: 1.4px;
+  color: #1d0f02; background: linear-gradient(90deg, #ffd97a, #ffb347);
+  padding: 2px 9px; border-radius: 4px; z-index: 4;
+  box-shadow: 0 2px 6px rgba(0,0,0,.5);
+}
+.kindled-mark { position: absolute; top: 3px; right: 6px; color: #ffd97a; font-size: 15px; text-shadow: 0 0 8px #ffb347; }
+.sleep-tag {
+  position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+  font-size: 9px; font-weight: 900; letter-spacing: 1.6px; color: #cfd8ff;
+  background: rgba(10, 14, 40, .78); padding: 2px 7px; border-radius: 999px; z-index: 4;
+}
+.creature-cost {
+  position: absolute; top: -8px; left: -8px;
+  width: 27px; height: 27px; display: grid; place-items: center;
+  font-size: 15px; font-weight: 900; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #bdeaff, #1c7ed6 65%, #0b4a86);
+  clip-path: polygon(50% 0, 100% 32%, 82% 100%, 18% 100%, 0 32%);
+  z-index: 4;
+}
+.board-creature.wounded .badge.hp { background: radial-gradient(circle at 35% 30%, #ff5c5c, #8f0f22 70%); }
+
+.empty-slot {
+  width: 106px; height: 116px; flex: none;
+  border: 2px dashed rgba(255, 217, 122, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* ---------- opponent card-backs ---------- */
+.opponent-hand {
+  position: relative;
+  display: flex; justify-content: center; align-items: flex-start;
+  gap: 6px; min-height: 80px; padding-top: 2px;
+}
+.card-back {
+  width: 58px; height: 78px; flex: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  border-radius: 9px;
+  border: 2.5px solid #ff9a2e;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,154,46,.16) 0 6px, transparent 6px 12px),
+    linear-gradient(160deg, #571f04, #200b02);
+  transform: rotate(var(--tilt));
+  box-shadow: 0 6px 14px rgba(0,0,0,.55);
+}
+.back-title { font-size: 7.5px; font-weight: 900; letter-spacing: 1.2px; color: #ffb347; }
+.opponent-hand-label {
+  position: absolute; right: -6px; top: 32px;
+  font-size: 12px; font-weight: 800; color: #ffb3b3;
+  background: rgba(60, 10, 10, .7); padding: 3px 10px; border-radius: 999px;
+  border: 1px solid rgba(255, 107, 107, .5);
+  white-space: nowrap;
+}
